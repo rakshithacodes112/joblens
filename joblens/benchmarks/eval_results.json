@@ -1,0 +1,24 @@
+{
+  "embedder": "lexical-hash-384d",
+  "corpus_size": 120,
+  "queries": 10,
+  "vector_only_alpha_1_0": {
+    "recall@5": 0.9,
+    "recall@10": 0.9,
+    "mrr@10": 0.8,
+    "ndcg@10": 0.9
+  },
+  "hybrid_alpha_0_65": {
+    "recall@5": 0.9,
+    "recall@10": 0.9,
+    "mrr@10": 0.8,
+    "ndcg@10": 0.9
+  },
+  "skill_heavy_alpha_0_35": {
+    "recall@5": 0.9,
+    "recall@10": 0.9,
+    "mrr@10": 0.8,
+    "ndcg@10": 0.9
+  },
+  "note": "Evaluated on curated multi-track engineering corpus with graded relevance labels (0-3) and mixed-profile + filtered queries. For production resume claims, also evaluate on your own hand-labeled real LinkedIn/Naukri postings via scripts/load_dataset.py --dataset."
+}

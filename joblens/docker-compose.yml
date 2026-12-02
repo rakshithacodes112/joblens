@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: joblens
+      POSTGRES_PASSWORD: joblens_dev_password
+      POSTGRES_DB: joblens
+    ports:
+      - "5432:5432"
+    volumes:
+      - joblens_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U joblens -d joblens"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      JOBLENS_DATABASE_URL: postgresql+psycopg://joblens:joblens_dev_password@postgres:5432/joblens
+      JOBLENS_REDIS_URL: redis://redis:6379/0
+      JOBLENS_INDEX_PATH: /data/joblens_index.jbln
+      JOBLENS_QUANTIZATION: fp32
+      JOBLENS_EMBEDDER: lexical
+      JOBLENS_CORS_ORIGINS: "*"
+    ports:
+      - "8000:8000"
+    volumes:
+      - joblens_index:/data
+
+volumes:
+  joblens_pgdata:
+  joblens_index:

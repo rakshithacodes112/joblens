@@ -1,0 +1,22 @@
+{
+  "name": "joblens-chrome-extension",
+  "version": "0.2.0",
+  "private": true,
+  "description": "JobLens Manifest V3 Chrome Extension — AI Career Assistant backed by C++17 HNSW Vector Search",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.280",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.24.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}

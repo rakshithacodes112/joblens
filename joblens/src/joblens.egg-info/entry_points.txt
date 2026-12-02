@@ -1,0 +1,3 @@
+[console_scripts]
+joblens-seed = joblens.cli:seed_cli
+joblens-server = joblens.cli:run_server

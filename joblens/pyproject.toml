@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel", "pybind11>=2.11"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "joblens"
+version = "0.2.0"
+description = "High-performance job matching engine with a custom C++17 HNSW vector index (SIMD, int8 quantization, in-graph filtering, GIL-released batch search) and FastAPI backend"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy>=2.0.30",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "numpy>=1.26.0",
+    "prometheus-client>=0.20.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+st = [
+    "sentence-transformers>=3.0.0",
+    "torch>=2.2.0",
+]
+redis = [
+    "redis>=5.0.0",
+]
+postgres = [
+    "psycopg[binary]>=3.1.0",
+]
+bench = [
+    "matplotlib>=3.8.0",
+    "psutil>=5.9.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+    "pybind11>=2.11.0",
+    "redis>=5.0.0",
+    "matplotlib>=3.8.0",
+    "psutil>=5.9.0",
+]
+
+[project.scripts]
+joblens-server = "joblens.cli:run_server"
+joblens-seed = "joblens.cli:seed_cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "integration: tests requiring live Postgres/Redis services",
+    "slow: longer scale or model tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501", "B008"]
