@@ -151,15 +151,3 @@ python benchmarks/eval_harness.py
 cd extension && npm run typecheck && npm run build
 ```
 
----
-
-## Suggested Resume Entry (Backed by Verified Measurements)
-
-> **JobLens — AI Career Intelligence Chrome Extension & C++17 Vector Search Engine**  
-> *C++17, pybind11, Python, FastAPI, PostgreSQL, Redis, React, TypeScript, Docker*
-> - Built a Manifest V3 Chrome extension (React, TypeScript, Shadow DOM) that delivers instant resume match scores, Apply-or-Skip triage, grounded resume tailoring, and skill-gap analytics directly inside LinkedIn, Naukri, and Indeed.
-> - Implemented a custom C++17 HNSW vector search engine exposed via `pybind11` featuring AVX2+FMA SIMD cosine kernels, INT8 scalar quantization (3.05x memory reduction at 0.971 Recall@10), Algorithm 4 diversity pruning (+55% recall on clustered data), and in-graph filtered search (1.000 vs. 0.094 Recall@10 over post-filtering at 2% selectivity).
-> - Achieved 0.50 ms p50 / 1.02 ms p95 search latency at 100,000 × 384-d vectors (36x faster than exact C++ search, 1.000 Recall@10) and 9,319 QPS (3.26x speedup) using GIL-released multi-threaded batch search.
-> - Engineered a production FastAPI backend with SQLAlchemy 2.0 (PostgreSQL/SQLite), Redis/in-memory TTL caching with O(1) generation invalidation, API-key write auth, rate limiting, Prometheus `/metrics`, Docker Compose, and GitHub Actions CI.
-
-See [`docs/INTERVIEW_GUIDE.md`](docs/INTERVIEW_GUIDE.md) for a deep-dive Q&A walkthrough covering HNSW internals, SIMD, INT8 quantization, filtered search, and C++/Python FFI tradeoffs.
